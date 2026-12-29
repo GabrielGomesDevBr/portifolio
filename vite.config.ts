@@ -1,33 +1,38 @@
-import { defineConfig } from 'vitest/config'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 
-export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [react()],
-  server: {
-    port: 3000,
-    open: false,
-  },
-  preview: {
-    port: 4173,
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: {
+      '@': new URL('./src', import.meta.url).pathname,
+    },
   },
   build: {
-    outDir: 'dist',
+    target: 'es2022',
     sourcemap: false,
     rollupOptions: {
-      output: isSsrBuild ? undefined : {
-        manualChunks: {
-          motion: ['framer-motion'],
-          icons: ['lucide-react'],
-          router: ['react-router-dom'],
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined;
+          if (
+            id.includes('/react/') ||
+            id.includes('/react-dom/') ||
+            id.includes('/react-router') ||
+            id.includes('/scheduler/')
+          ) {
+            return 'react-vendor';
+          }
+          if (id.includes('/motion/') || id.includes('/framer-motion/') || id.includes('/lenis/')) {
+            return 'motion-vendor';
+          }
+          if (id.includes('/lucide-react/')) {
+            return 'icons-vendor';
+          }
+          return undefined;
         },
       },
     },
   },
-  test: {
-    environment: 'jsdom',
-    setupFiles: './src/test/setup.ts',
-    include: ['src/**/*.test.{ts,tsx}'],
-    globals: true,
-    css: true,
-  },
-}))
+});

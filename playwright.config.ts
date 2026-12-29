@@ -1,26 +1,40 @@
-import { defineConfig, devices } from '@playwright/test'
+import { defineConfig } from '@playwright/test';
+
+const chromePath = process.env.PLAYWRIGHT_CHROME_PATH;
 
 export default defineConfig({
   testDir: './tests/e2e',
-  fullyParallel: false,
-  workers: 1,
-  forbidOnly: true,
+  timeout: 30_000,
   retries: 0,
-  reporter: [['list'], ['html', { open: 'never' }]],
+  fullyParallel: true,
+  reporter: [['list'], ['json', { outputFile: 'test-results/report.json' }]],
   use: {
-    baseURL: 'http://127.0.0.1:4173',
-    trace: 'retain-on-failure',
-    screenshot: 'only-on-failure',
-    launchOptions: {
-      executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH || '/snap/bin/chromium',
-      args: ['--no-sandbox', '--disable-dev-shm-usage'],
-    },
+    baseURL: 'http://localhost:4174',
+    trace: 'on-first-retry',
+    launchOptions: chromePath ? { executablePath: chromePath } : {},
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1',
-    url: 'http://127.0.0.1:4173',
+    command: 'npm run preview',
+    url: 'http://localhost:4174',
     reuseExistingServer: false,
-    timeout: 60_000,
+    timeout: 30_000,
   },
-})
+  projects: [
+    {
+      name: 'desktop',
+      use: {
+        browserName: 'chromium',
+        viewport: { width: 1440, height: 900 },
+      },
+    },
+    {
+      name: 'mobile',
+      use: {
+        browserName: 'chromium',
+        viewport: { width: 390, height: 844 },
+        hasTouch: true,
+        isMobile: true,
+      },
+    },
+  ],
+});

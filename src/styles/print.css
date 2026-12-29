@@ -1,0 +1,122 @@
+/* ==========================================================================
+ * A4 Print Stylesheet — Enterprise Bilingual Résumé (/resume)
+ * ========================================================================== */
+
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    color-scheme: light !important;
+    --bg-base: #ffffff !important;
+    --bg-surface: #ffffff !important;
+    --bg-elevated: #f8fafc !important;
+    --bg-subtle: #f1f5f9 !important;
+    --bg-code: #f8fafc !important;
+    --text-primary: #0c1014 !important;
+    --text-secondary: #2d3748 !important;
+    --text-muted: #4a5568 !important;
+    --border-subtle: #d8dee9 !important;
+    --border-default: #cbd5e1 !important;
+    --border-strong: #94a3b8 !important;
+    --accent-primary: #047857 !important;
+    --accent-primary-fg: #047857 !important;
+    --accent-primary-soft: #ecfdf5 !important;
+    --accent-amber: #92400e !important;
+    --accent-amber-soft: #fffbeb !important;
+  }
+
+  /* Hide site chrome, overlays, navigation, and print-excluded controls */
+  header:not(.resume-sheet header),
+  footer:not(.resume-sheet footer),
+  nav,
+  [data-print-hide],
+  [data-print-hide="true"],
+  .grain-overlay,
+  .skip-link {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0c1014 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.42 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Strip layout wrapper spacing so the A4 sheet uses full printable width */
+  main,
+  .container-arch {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .resume-page-wrapper,
+  .pt-28,
+  .pb-20 {
+    padding: 0 !important;
+  }
+
+  .resume-sheet {
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+
+  /* Typography hierarchy for crisp A4 print */
+  .resume-sheet h1 {
+    font-size: 20pt !important;
+    line-height: 1.1 !important;
+    color: #0c1014 !important;
+  }
+
+  .resume-sheet h2 {
+    font-size: 8.5pt !important;
+    letter-spacing: 0.08em !important;
+    color: #047857 !important;
+    border-bottom-color: #cbd5e1 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .resume-sheet h3 {
+    font-size: 10pt !important;
+    color: #0c1014 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* Prevent awkward mid-card page splits */
+  .resume-block,
+  .resume-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .resume-sheet a {
+    color: #0c1014 !important;
+    text-decoration: none !important;
+  }
+}

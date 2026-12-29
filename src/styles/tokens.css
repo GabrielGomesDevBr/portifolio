@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Instrument Sans Variable', 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-surface-base: var(--bg-base);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-subtle: var(--bg-subtle);
+  --color-code: var(--bg-code);
+  --color-cinema: var(--bg-cinema);
+  --color-cinema-card: var(--bg-cinema-card);
+
+  --color-ink-primary: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+
+  --color-accent: var(--accent-primary);
+  --color-accent-fg: var(--accent-primary-fg);
+  --color-warm: var(--accent-warm);
+  --color-warm-fg: var(--accent-warm-fg);
+  --color-amber-signal: var(--accent-amber);
+  --color-danger-signal: var(--accent-danger);
+}
+
+/* Default — "Warm Porcelain Atelier" */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-base: #FAF9F5;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F2EFE9;
+  --bg-subtle: #E8E3D9;
+  --bg-code: #121722;
+
+  /* Obsidian Cinema Band (High-Contrast Studio Rhythm) */
+  --bg-cinema: #0E1219;
+  --bg-cinema-card: #161C26;
+  --bg-cinema-elevated: #1D2533;
+  --cinema-border: rgba(255, 255, 255, 0.10);
+  --cinema-border-strong: rgba(255, 255, 255, 0.18);
+  --cinema-text-primary: #F6F5F0;
+  --cinema-text-secondary: #BCC4D2;
+  --cinema-text-muted: #A7B4C8;
+  --cinema-accent: #5EEAD4;
+
+  /* Ink (All verified >= 5.8:1 WCAG AA on #FAF9F5, #FFFFFF, and #F2EFE9) */
+  --text-primary: #0F131A;
+  --text-secondary: #3E4858;
+  --text-muted: #4E596A;
+
+  /* Hairlines */
+  --border-subtle: rgba(15, 19, 26, 0.08);
+  --border-default: rgba(15, 19, 26, 0.14);
+  --border-strong: rgba(15, 19, 26, 0.24);
+
+  /* Studio Accents (All text fg >= 5.8:1) */
+  --accent-primary: #0D6B63;
+  --accent-primary-fg: #0A5C55;
+  --accent-primary-soft: rgba(13, 107, 99, 0.09);
+  --accent-warm: #C25E28;
+  --accent-warm-fg: #9A3F14;
+  --accent-amber: #9A3F14;
+  --accent-amber-soft: rgba(154, 63, 20, 0.10);
+  --accent-danger: #BE123C;
+  --accent-danger-soft: rgba(190, 18, 60, 0.10);
+
+  /* Case Accents (Harmonized with real product screenshots) */
+  --case-abaplay: #4338CA;
+  --case-abaplay-tint: #EEF1FA;
+  --case-luminipsi: #0A5C55;
+  --case-luminipsi-tint: #F2F1EA;
+  --case-systems: #92400E;
+
+  /* Multi-layered Studio Shadows */
+  --spotlight-color: rgba(13, 107, 99, 0.07);
+  --grid-line: rgba(15, 19, 26, 0.035);
+  --shadow-card: 0 1px 2px rgba(15, 19, 26, 0.04), 0 10px 28px -8px rgba(15, 19, 26, 0.07);
+  --shadow-elevated: 0 4px 12px rgba(15, 19, 26, 0.05), 0 24px 56px -14px rgba(15, 19, 26, 0.13);
+  --shadow-pill: 0 8px 30px -6px rgba(15, 19, 26, 0.10), 0 1px 3px rgba(15, 19, 26, 0.05);
+
+  /* Fluid Typography Scale */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.10vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.12vw, 0.9375rem);
+  --text-base: clamp(1.00rem, 0.98rem + 0.12vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.06rem + 0.28vw, 1.3125rem);
+  --text-xl: clamp(1.40rem, 1.22rem + 0.75vw, 1.95rem);
+  --text-2xl: clamp(1.95rem, 1.48rem + 1.85vw, 3.15rem);
+  --text-hero: clamp(2.45rem, 1.75rem + 3.40vw, 4.65rem);
+
+  /* Layout & Rhythm */
+  --container-max: 1320px;
+  --section-py: clamp(4.75rem, 7.5vw, 7.75rem);
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  /* Motion Tokens */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-micro: 140ms;
+  --duration-ui: 240ms;
+  --duration-section: 500ms;
+  --duration-route: 220ms;
+}
+
+/* Optional — "Velvet Night Studio" */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-base: #0A0D13;
+  --bg-surface: #121722;
+  --bg-elevated: #1A202E;
+  --bg-subtle: #232B3D;
+  --bg-code: #0D1119;
+
+  /* Distinct Elevated Obsidian Cinema Band in Dark Mode */
+  --bg-cinema: #151B28;
+  --bg-cinema-card: #1D2434;
+  --bg-cinema-elevated: #252E42;
+  --cinema-border: rgba(94, 234, 212, 0.16);
+  --cinema-border-strong: rgba(255, 255, 255, 0.20);
+  --cinema-text-primary: #F5F4F0;
+  --cinema-text-secondary: #BCC5D4;
+  --cinema-text-muted: #A7B4C8;
+  --cinema-accent: #5EEAD4;
+
+  --text-primary: #F5F4F0;
+  --text-secondary: #B4BDCC;
+  --text-muted: #919CB0;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.24);
+
+  --accent-primary: #2DD4BF;
+  --accent-primary-fg: #5EEAD4;
+  --accent-primary-soft: rgba(45, 212, 191, 0.12);
+  --accent-warm: #FB923C;
+  --accent-warm-fg: #FDBA74;
+  --accent-amber: #F59E0B;
+  --accent-amber-soft: rgba(245, 158, 11, 0.14);
+  --accent-danger: #FB7185;
+  --accent-danger-soft: rgba(251, 113, 133, 0.14);
+
+  --case-abaplay: #818CF8;
+  --case-abaplay-tint: #171B2E;
+  --case-luminipsi: #2DD4BF;
+  --case-luminipsi-tint: #122124;
+  --case-systems: #FBBF24;
+
+  --spotlight-color: rgba(45, 212, 191, 0.08);
+  --grid-line: rgba(255, 255, 255, 0.03);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.30), 0 12px 32px -10px rgba(0, 0, 0, 0.48);
+  --shadow-elevated: 0 24px 64px -16px rgba(0, 0, 0, 0.65);
+  --shadow-pill: 0 12px 36px -8px rgba(0, 0, 0, 0.55);
+}

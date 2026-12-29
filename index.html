@@ -1,50 +1,66 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon-gg-v2.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-gg-v2-32.png" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v2.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#061713" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FAF9F5" />
 
-    <title>Gabriel Gomes | Engenheiro de Produto Full-Stack</title>
-    <meta name="description" content="Construo, lanço e opero produtos SaaS de ponta a ponta. Criador do ABAplay — plataforma em produção com 4 clínicas pagantes e 300+ pacientes — e do LuminiPsi. 9 anos de gestão + engenharia de software." />
+    <title>Gabriel Gomes — Product Engineer · Full-Stack &amp; IA Aplicada</title>
+    <meta
+      name="description"
+      content="Product Engineer especializado em sistemas B2B de saúde, arquitetura multi-tenant em PostgreSQL, cobrança automatizada com NFS-e e agentes de IA com avaliação e guardrails."
+    />
     <meta name="author" content="Gabriel Gomes" />
-    <link rel="canonical" href="/" />
+    <meta name="robots" content="index, follow" />
 
-    <meta property="og:title" content="Gabriel Gomes | Engenheiro de Produto Full-Stack" />
-    <meta property="og:description" content="Software que empresas pagam para usar: dois produtos SaaS construídos e operados de ponta a ponta, do banco de dados ao funil de vendas." />
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Gabriel Gomes" />
     <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="Gabriel Gomes" />
+    <meta property="og:title" content="Gabriel Gomes — Product Engineer · Full-Stack &amp; IA Aplicada" />
+    <meta
+      property="og:description"
+      content="Dois SaaS B2B de saúde em produção (ABAplay e LuminiPsi), cobrança automatizada Asaas com NFS-e, MCP server próprio e engenharia de IA com critério."
+    />
     <meta property="og:image" content="/og/portfolio-og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Portfólio de Gabriel Gomes — produtos digitais em operação" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Gabriel Gomes | Engenheiro de Produto Full-Stack" />
-    <meta name="twitter:description" content="Produtos digitais que entram em operação." />
-    <meta name="twitter:image" content="/og/portfolio-og.png" />
-    <meta name="twitter:image:alt" content="Portfólio de Gabriel Gomes — produtos digitais em operação" />
 
-    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Gabriel Gomes",
-        "jobTitle": "Engenheiro de Produto Full-Stack",
-        "email": "mailto:gabrielgomesdevbr@gmail.com",
-        "address": { "@type": "PostalAddress", "addressLocality": "São Paulo", "addressCountry": "BR" },
-        "sameAs": [
-          "https://github.com/GabrielGomesDevBr",
-          "https://linkedin.com/in/gabrielgomesdevbr"
-        ],
-        "knowsAbout": ["Product Engineering", "SaaS", "React", "TypeScript", "Node.js", "PostgreSQL", "Billing"]
-      }
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gabriel Gomes — Product Engineer · Full-Stack &amp; IA Aplicada" />
+    <meta
+      name="twitter:description"
+      content="Sistemas de saúde e IA construídos para operar no mundo real. ABAplay, LuminiPsi, Asaas × 2, MCP e agentes avaliados."
+    />
+    <meta name="twitter:image" content="/og/portfolio-og.png" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon-gg-v2.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-v2.png" />
+
+    <!-- Zero-FOUC theme & locale initialization (Warm Porcelain Light default) -->
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('gg-theme');
+          var theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'light';
+          document.documentElement.dataset.theme = theme;
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute('content', theme === 'dark' ? '#0A0D13' : '#FAF9F5');
+          }
+          var savedLocale = localStorage.getItem('gg-locale');
+          var isEnPath = window.location.pathname === '/en' || window.location.pathname.indexOf('/en/') === 0;
+          var locale = isEnPath ? 'en' : savedLocale === 'en' || savedLocale === 'pt' ? savedLocale : 'pt';
+          document.documentElement.lang = locale === 'en' ? 'en' : 'pt-BR';
+        } catch (_err) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
     </script>
   </head>
   <body>
